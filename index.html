@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>음성 녹음!! + 할 일 관리</title>
+<title>음성 녹음 + 할 일 관리</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
     background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 50%, #16213e 100%);
-    color: #FF69B4;
+    color: #fff;
     min-height: 100vh;
     padding: 20px;
   }
@@ -23,7 +23,7 @@
     font-size: 28px;
     font-weight: 700;
     margin-bottom: 6px;
-    background: linear-gradient(135deg, #fff 0%, #a0a0c0 100%);
+    background: linear-gradient(135deg, #fff 0%, #FF69B4 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -31,7 +31,6 @@
 
   .header p { color: #FF69B4; font-size: 13px; }
 
-  /* 메인 탭 */
   .main-tabs {
     display: flex;
     gap: 4px;
@@ -62,12 +61,12 @@
   .main-tab:hover { color: #fff; }
 
   .main-tab.active {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 105, 180, 0.2);
     color: #fff;
   }
 
   .badge {
-    background: #ff4757;
+    background: #FF69B4;
     color: #fff;
     font-size: 10px;
     padding: 2px 7px;
@@ -88,6 +87,150 @@
     text-align: center;
   }
 
+  /* ===== 배경음악 선택 영역 ===== */
+  .bgm-section {
+    background: rgba(255, 105, 180, 0.06);
+    border: 1px solid rgba(255, 105, 180, 0.2);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  .bgm-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .bgm-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #FFB6D1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .bgm-volume-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: #c8a0b8;
+  }
+
+  .volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255, 105, 180, 0.2);
+    outline: none;
+    cursor: pointer;
+  }
+
+  .volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #FF69B4;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(255, 105, 180, 0.4);
+  }
+
+  .volume-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #FF69B4;
+    cursor: pointer;
+    border: none;
+  }
+
+  .bgm-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  @media (max-width: 480px) {
+    .bgm-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .bgm-option {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 10px 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    position: relative;
+  }
+
+  .bgm-option:hover {
+    background: rgba(255, 105, 180, 0.1);
+    border-color: rgba(255, 105, 180, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .bgm-option.active {
+    background: linear-gradient(135deg, rgba(255, 105, 180, 0.25), rgba(255, 180, 200, 0.1));
+    border-color: #FF69B4;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.2);
+  }
+
+  .bgm-option.playing::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #FF69B4;
+    animation: pulseDot 1s ease-in-out infinite;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .bgm-icon {
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+
+  .bgm-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+
+  .bgm-desc {
+    font-size: 9px;
+    color: #aaa;
+    line-height: 1.3;
+  }
+
+  .bgm-preview-note {
+    font-size: 10px;
+    color: #888;
+    margin-top: 10px;
+    text-align: center;
+    font-style: italic;
+  }
+
   .visualizer {
     height: 60px;
     margin-bottom: 18px;
@@ -99,7 +242,7 @@
 
   .bar {
     width: 4px;
-    background: linear-gradient(180deg, #ff4757, #ff6b81);
+    background: linear-gradient(180deg, #FF69B4, #FFB6D1);
     border-radius: 2px;
     height: 8px;
     transition: height 0.1s ease;
@@ -113,17 +256,17 @@
     letter-spacing: 2px;
   }
 
-  .timer.recording { color: #ff4757; }
+  .timer.recording { color: #FF69B4; }
 
   .record-btn {
     width: 84px;
     height: 84px;
     border-radius: 50%;
     border: none;
-    background: linear-gradient(135deg, #ff4757 0%, #ff6b81 100%);
+    background: linear-gradient(135deg, #FF69B4 0%, #FFB6D1 100%);
     cursor: pointer;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 10px 40px rgba(255, 71, 87, 0.4);
+    box-shadow: 0 10px 40px rgba(255, 105, 180, 0.4);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -131,15 +274,15 @@
 
   .record-btn:hover {
     transform: scale(1.05);
-    box-shadow: 0 15px 50px rgba(255, 71, 87, 0.6);
+    box-shadow: 0 15px 50px rgba(255, 105, 180, 0.6);
   }
 
   .record-btn:active { transform: scale(0.95); }
   .record-btn.recording { animation: pulse 1.5s ease-in-out infinite; }
 
   @keyframes pulse {
-    0%, 100% { box-shadow: 0 10px 40px rgba(255, 71, 87, 0.4); }
-    50% { box-shadow: 0 10px 60px rgba(255, 71, 87, 0.9), 0 0 0 20px rgba(255, 71, 87, 0.1); }
+    0%, 100% { box-shadow: 0 10px 40px rgba(255, 105, 180, 0.4); }
+    50% { box-shadow: 0 10px 60px rgba(255, 105, 180, 0.9), 0 0 0 20px rgba(255, 105, 180, 0.1); }
   }
 
   .record-icon {
@@ -196,7 +339,7 @@
   .live-dot {
     width: 6px;
     height: 6px;
-    background: #ff4757;
+    background: #FF69B4;
     border-radius: 50%;
     animation: blink 1s ease-in-out infinite;
   }
@@ -258,6 +401,15 @@
   .recording-info { flex: 1; min-width: 0; }
   .recording-name { font-size: 14px; font-weight: 500; }
   .recording-meta { font-size: 12px; color: #8888aa; margin-top: 2px; }
+  .recording-bgm-tag {
+    display: inline-block;
+    background: rgba(255, 105, 180, 0.15);
+    color: #FFB6D1;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    margin-left: 6px;
+  }
 
   .recording-controls { display: flex; gap: 6px; flex-shrink: 0; }
 
@@ -286,8 +438,8 @@
   .transcript-empty { color: #6666aa; font-style: italic; }
 
   .extracted-tasks {
-    background: rgba(108, 92, 231, 0.08);
-    border: 1px solid rgba(108, 92, 231, 0.2);
+    background: rgba(255, 105, 180, 0.06);
+    border: 1px solid rgba(255, 105, 180, 0.2);
     border-radius: 10px;
     padding: 12px;
     margin-bottom: 8px;
@@ -295,7 +447,7 @@
 
   .extracted-tasks-label {
     font-size: 11px;
-    color: #a29bfe;
+    color: #FFB6D1;
     text-transform: uppercase;
     letter-spacing: 1px;
     margin-bottom: 8px;
@@ -357,14 +509,13 @@
   .text-btn:hover { background: rgba(255, 255, 255, 0.15); }
 
   .text-btn.primary {
-    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    background: linear-gradient(135deg, #FF69B4, #FFB6D1);
   }
 
   .text-btn.primary:hover {
-    background: linear-gradient(135deg, #5f4dd1, #918aef);
+    background: linear-gradient(135deg, #ff4ea3, #ffa5c8);
   }
 
-  /* Things To Do 영역 */
   .add-task-row {
     display: flex;
     gap: 8px;
@@ -384,7 +535,7 @@
   }
 
   .task-input:focus {
-    border-color: rgba(108, 92, 231, 0.5);
+    border-color: rgba(255, 105, 180, 0.5);
     background: rgba(255, 255, 255, 0.07);
   }
 
@@ -394,7 +545,7 @@
     padding: 12px 18px;
     border-radius: 10px;
     border: none;
-    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    background: linear-gradient(135deg, #FF69B4, #FFB6D1);
     color: #fff;
     font-size: 14px;
     font-weight: 600;
@@ -425,8 +576,8 @@
   .filter-chip:hover { color: #fff; }
 
   .filter-chip.active {
-    background: rgba(108, 92, 231, 0.2);
-    border-color: rgba(108, 92, 231, 0.4);
+    background: rgba(255, 105, 180, 0.2);
+    border-color: rgba(255, 105, 180, 0.4);
     color: #fff;
   }
 
@@ -460,7 +611,7 @@
   }
 
   .task-checkbox.checked {
-    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    background: linear-gradient(135deg, #FF69B4, #FFB6D1);
     border-color: transparent;
   }
 
@@ -495,8 +646,8 @@
   }
 
   .task-source {
-    background: rgba(108, 92, 231, 0.15);
-    color: #a29bfe;
+    background: rgba(255, 105, 180, 0.15);
+    color: #FFB6D1;
     padding: 1px 8px;
     border-radius: 8px;
     font-size: 10px;
@@ -524,7 +675,7 @@
     flex-shrink: 0;
   }
 
-  .task-delete:hover { color: #ff4757; }
+  .task-delete:hover { color: #FF69B4; }
 
   .stats-bar {
     display: grid;
@@ -582,7 +733,7 @@
     bottom: 24px;
     left: 50%;
     transform: translateX(-50%) translateY(100px);
-    background: rgba(108, 92, 231, 0.95);
+    background: rgba(255, 105, 180, 0.95);
     color: #fff;
     padding: 12px 20px;
     border-radius: 12px;
@@ -638,6 +789,46 @@
 
     <!-- 녹음 화면 -->
     <div class="main-view active" id="view-recorder">
+
+      <!-- 🎵 배경음악 선택 -->
+      <div class="bgm-section">
+        <div class="bgm-header">
+          <div class="bgm-title">
+            🎵 배경음악 (저작권 무료)
+          </div>
+          <div class="bgm-volume-row">
+            <span>🔈</span>
+            <input type="range" class="volume-slider" id="bgmVolume" min="0" max="100" value="30" />
+            <span id="bgmVolumeLabel">30%</span>
+          </div>
+        </div>
+        <div class="bgm-grid">
+          <div class="bgm-option active" data-bgm="none">
+            <div class="bgm-icon">🚫</div>
+            <div class="bgm-name">없음</div>
+            <div class="bgm-desc">조용히 녹음</div>
+          </div>
+          <div class="bgm-option" data-bgm="focus">
+            <div class="bgm-icon">🧘</div>
+            <div class="bgm-name">집중</div>
+            <div class="bgm-desc">잔잔한 명상</div>
+          </div>
+          <div class="bgm-option" data-bgm="cafe">
+            <div class="bgm-icon">☕</div>
+            <div class="bgm-name">카페</div>
+            <div class="bgm-desc">따뜻한 라운지</div>
+          </div>
+          <div class="bgm-option" data-bgm="rain">
+            <div class="bgm-icon">🌧️</div>
+            <div class="bgm-name">빗소리</div>
+            <div class="bgm-desc">자연 화이트노이즈</div>
+          </div>
+        </div>
+        <div class="bgm-preview-note">
+          💡 카드 클릭으로 미리듣기 · 녹음 시작 시 자동 재생 · 녹음 파일에도 포함됩니다
+        </div>
+      </div>
+
       <div class="recorder-card">
         <div class="visualizer" id="visualizer"></div>
         <div class="timer" id="timer">00:00</div>
@@ -732,7 +923,24 @@
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   const isSpeechSupported = !!SpeechRecognition;
 
-  // ===== DOM 요소 =====
+  // ===== BGM 상태 =====
+  let selectedBgm = 'none';
+  let bgmVolume = 0.3;
+  let bgmAudioContext = null;
+  let bgmNodes = [];     // 미리듣기용 노드들
+  let bgmGainNode = null; // 미리듣기용 볼륨
+  let recordingBgmNodes = []; // 녹음용 노드들
+  let recordingBgmGain = null; // 녹음용 볼륨
+  let isPreviewPlaying = false;
+
+  const BGM_LABELS = {
+    none: '없음',
+    focus: '🧘 집중',
+    cafe: '☕ 카페',
+    rain: '🌧️ 빗소리'
+  };
+
+  // ===== DOM =====
   const recordBtn = document.getElementById('recordBtn');
   const timer = document.getElementById('timer');
   const statusEl = document.getElementById('status');
@@ -748,10 +956,12 @@
   const tasksList = document.getElementById('tasksList');
   const pendingBadge = document.getElementById('pendingBadge');
   const toast = document.getElementById('toast');
+  const bgmVolumeSlider = document.getElementById('bgmVolume');
+  const bgmVolumeLabel = document.getElementById('bgmVolumeLabel');
 
   if (!isSpeechSupported) infoBanner.style.display = 'block';
 
-  // ===== 시각화 막대 =====
+  // 시각화 막대
   const BAR_COUNT = 40;
   for (let i = 0; i < BAR_COUNT; i++) {
     const bar = document.createElement('div');
@@ -806,30 +1016,228 @@
     bars.forEach(bar => bar.style.height = '8px');
   }
 
-  // ===== 할 일 추출 (텍스트에서 자동 인식) =====
+  // ===== 🎵 BGM 생성기 (Web Audio API로 직접 합성, 100% 저작권 무료) =====
+  function createBgmNodes(ctx, type, destination) {
+    const nodes = [];
+    const masterGain = ctx.createGain();
+    masterGain.gain.value = bgmVolume;
+    masterGain.connect(destination);
+
+    if (type === 'focus') {
+      // 집중: 부드러운 사인파 화음 (A3, E4, A4)
+      const frequencies = [220, 329.63, 440];
+      frequencies.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+
+        // LFO로 미세한 비브라토
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        lfo.frequency.value = 0.2 + i * 0.05;
+        lfoGain.gain.value = 0.5;
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc.frequency);
+
+        const gain = ctx.createGain();
+        gain.gain.value = 0.15 / (i + 1);
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 800;
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+
+        osc.start();
+        lfo.start();
+        nodes.push(osc, lfo);
+      });
+    } else if (type === 'cafe') {
+      // 카페: 따뜻한 패드 사운드 + 부드러운 노이즈
+      const frequencies = [130.81, 196, 261.63]; // C3, G3, C4
+      frequencies.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+
+        const gain = ctx.createGain();
+        gain.gain.value = 0.08;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 600;
+        filter.Q.value = 1;
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+
+        osc.start();
+        nodes.push(osc);
+      });
+
+      // 따뜻한 노이즈 (카페 웅성거림 느낌)
+      const bufferSize = ctx.sampleRate * 2;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * 0.5;
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      noise.loop = true;
+
+      const noiseFilter = ctx.createBiquadFilter();
+      noiseFilter.type = 'lowpass';
+      noiseFilter.frequency.value = 400;
+
+      const noiseGain = ctx.createGain();
+      noiseGain.gain.value = 0.05;
+
+      noise.connect(noiseFilter);
+      noiseFilter.connect(noiseGain);
+      noiseGain.connect(masterGain);
+      noise.start();
+      nodes.push(noise);
+    } else if (type === 'rain') {
+      // 빗소리: 화이트노이즈 + 하이패스/로우패스 필터
+      const bufferSize = ctx.sampleRate * 2;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      noise.loop = true;
+
+      // 빗방울 같은 느낌의 필터
+      const filter1 = ctx.createBiquadFilter();
+      filter1.type = 'highpass';
+      filter1.frequency.value = 600;
+
+      const filter2 = ctx.createBiquadFilter();
+      filter2.type = 'lowpass';
+      filter2.frequency.value = 4000;
+
+      const noiseGain = ctx.createGain();
+      noiseGain.gain.value = 0.25;
+
+      noise.connect(filter1);
+      filter1.connect(filter2);
+      filter2.connect(noiseGain);
+      noiseGain.connect(masterGain);
+      noise.start();
+      nodes.push(noise);
+
+      // 가끔 들리는 깊은 천둥 같은 저음
+      const lowOsc = ctx.createOscillator();
+      lowOsc.type = 'sine';
+      lowOsc.frequency.value = 80;
+      const lowGain = ctx.createGain();
+      lowGain.gain.value = 0.04;
+      lowOsc.connect(lowGain);
+      lowGain.connect(masterGain);
+      lowOsc.start();
+      nodes.push(lowOsc);
+    }
+
+    return { nodes, gainNode: masterGain };
+  }
+
+  function stopBgmNodes(nodes) {
+    nodes.forEach(node => {
+      try {
+        if (node.stop) node.stop();
+        if (node.disconnect) node.disconnect();
+      } catch (e) {}
+    });
+  }
+
+  // ===== 미리듣기 =====
+  function startBgmPreview(type) {
+    stopBgmPreview();
+    if (type === 'none') return;
+
+    try {
+      bgmAudioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const { nodes, gainNode } = createBgmNodes(bgmAudioContext, type, bgmAudioContext.destination);
+      bgmNodes = nodes;
+      bgmGainNode = gainNode;
+      isPreviewPlaying = true;
+    } catch (err) {
+      console.error('BGM 미리듣기 오류:', err);
+    }
+  }
+
+  function stopBgmPreview() {
+    if (bgmNodes.length > 0) {
+      stopBgmNodes(bgmNodes);
+      bgmNodes = [];
+    }
+    if (bgmAudioContext) {
+      try { bgmAudioContext.close(); } catch (e) {}
+      bgmAudioContext = null;
+    }
+    bgmGainNode = null;
+    isPreviewPlaying = false;
+  }
+
+  // BGM 옵션 클릭 핸들러
+  document.querySelectorAll('.bgm-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const type = opt.dataset.bgm;
+
+      document.querySelectorAll('.bgm-option').forEach(o => {
+        o.classList.remove('active', 'playing');
+      });
+      opt.classList.add('active');
+
+      // 이전과 같은 옵션 클릭하면 미리듣기 토글
+      if (selectedBgm === type && isPreviewPlaying) {
+        stopBgmPreview();
+        selectedBgm = type;
+        return;
+      }
+
+      selectedBgm = type;
+
+      // 녹음 중이 아닐 때만 미리듣기
+      if (!isRecording && type !== 'none') {
+        startBgmPreview(type);
+        opt.classList.add('playing');
+      } else {
+        stopBgmPreview();
+      }
+    });
+  });
+
+  // 볼륨 슬라이더
+  bgmVolumeSlider.addEventListener('input', (e) => {
+    bgmVolume = parseInt(e.target.value) / 100;
+    bgmVolumeLabel.textContent = e.target.value + '%';
+
+    if (bgmGainNode) bgmGainNode.gain.value = bgmVolume;
+    if (recordingBgmGain) recordingBgmGain.gain.value = bgmVolume;
+  });
+
+  // ===== 할 일 추출 =====
   function extractTasks(text) {
     if (!text) return [];
 
-    // 문장 단위로 분리
     const sentences = text.split(/[.!?。\n]+|(?:다\.\s)|(?:요\.\s)|(?:다음에\s)/).filter(s => s.trim().length > 0);
 
     const taskPatterns = [
-      // ~해야 한다/해야 해/해야 함
       /(.+?)(?:해야\s*(?:한다|해|함|된다|되|할))/,
-      // ~하기 (명사형 종결)
       /(.+?)(?:하기)(?:로|를|는)?(?:\s|$)/,
-      // ~할 것/할 일/할 예정
       /(.+?)(?:할\s*(?:것|일|예정|계획))/,
-      // ~해 줘/주세요/주실/하세요
       /(.+?)(?:해\s*(?:줘|주세요|주실|주시|드려|드릴))/,
       /(.+?)(?:(?:하|보|만들|쓰|작성|확인|정리|준비|검토|연락|전달|체크|보내|전송|예약|구매|구입|찾)(?:세요|십시오|시오))/,
-      // ~하자/합시다
       /(.+?)(?:(?:하|보|만들|쓰|작성)(?:자|읍시다|아요))/,
-      // 잊지 말고 ~
       /(?:잊지\s*말고|꼭|반드시|챙겨서)\s*(.+)/,
-      // TODO / 할 일
       /(?:할\s*일|todo|투두|to-do)[:：\s]+(.+)/i,
-      // 메모해야
       /(.+?)(?:메모|기억|기록)(?:해|하)/
     ];
 
@@ -844,7 +1252,6 @@
         const match = trimmed.match(pattern);
         if (match) {
           let taskText = (match[1] || match[0]).trim();
-          // 조사 / 접속어 제거
           taskText = taskText.replace(/^(그래서|그리고|또는|또한|그러면|그럼|다음에|이제|먼저|우선|일단|아|어|음)\s+/, '');
           taskText = taskText.replace(/[,，、]\s*$/, '');
 
@@ -853,7 +1260,6 @@
             if (!seen.has(key)) {
               seen.add(key);
 
-              // 우선순위 판단
               let priority = 'medium';
               if (/(?:긴급|급한|빨리|즉시|당장|asap|중요|반드시|꼭)/i.test(trimmed)) {
                 priority = 'high';
@@ -927,29 +1333,52 @@
   // ===== 녹음 =====
   async function startRecording() {
     try {
+      // 미리듣기 중지
+      stopBgmPreview();
+      document.querySelectorAll('.bgm-option').forEach(o => o.classList.remove('playing'));
+
       audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
 
       audioContext = new (window.AudioContext || window.webkitAudioContext)();
-      const source = audioContext.createMediaStreamSource(audioStream);
+      const micSource = audioContext.createMediaStreamSource(audioStream);
+
+      // 시각화용 분석기
       analyser = audioContext.createAnalyser();
       analyser.fftSize = 256;
-      source.connect(analyser);
+      micSource.connect(analyser);
+
+      // 🎵 BGM과 마이크를 믹싱 (녹음에도 BGM이 포함되도록)
+      const destination = audioContext.createMediaStreamDestination();
+      micSource.connect(destination);
+
+      // BGM이 선택되어 있으면 함께 녹음
+      if (selectedBgm !== 'none') {
+        const { nodes, gainNode } = createBgmNodes(audioContext, selectedBgm, destination);
+        recordingBgmNodes = nodes;
+        recordingBgmGain = gainNode;
+
+        // 사용자도 들을 수 있도록 스피커에도 연결
+        const monitorGain = audioContext.createGain();
+        monitorGain.gain.value = bgmVolume;
+        gainNode.connect(monitorGain);
+        monitorGain.connect(audioContext.destination);
+      }
 
       const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : 'audio/mp4';
-      mediaRecorder = new MediaRecorder(audioStream, { mimeType });
+      mediaRecorder = new MediaRecorder(destination.stream, { mimeType });
       audioChunks = [];
 
       mediaRecorder.ondataavailable = (e) => {
         if (e.data.size > 0) audioChunks.push(e.data);
       };
 
+      const bgmUsed = selectedBgm;
+
       mediaRecorder.onstop = () => {
         const audioBlob = new Blob(audioChunks, { type: mimeType });
         const audioUrl = URL.createObjectURL(audioBlob);
         const duration = Date.now() - startTime;
         const transcript = (finalTranscript + interimTranscript).trim();
-
-        // 자동으로 할 일 추출
         const extracted = extractTasks(transcript);
 
         const recording = {
@@ -962,13 +1391,13 @@
           extension: mimeType.includes('webm') ? 'webm' : 'mp4',
           transcript: transcript,
           extractedTasks: extracted,
-          addedTaskIds: []
+          addedTaskIds: [],
+          bgm: bgmUsed
         };
 
         recordings.unshift(recording);
         renderRecordings();
 
-        // 자동 추가 알림
         if (extracted.length > 0) {
           showToast(`${extracted.length}개의 할 일을 발견했습니다!`);
         }
@@ -982,7 +1411,8 @@
 
       recordBtn.classList.add('recording');
       timer.classList.add('recording');
-      statusEl.textContent = '녹음 중... 다시 누르면 정지';
+      const bgmLabel = selectedBgm !== 'none' ? ` · ${BGM_LABELS[selectedBgm]} 재생 중` : '';
+      statusEl.textContent = `녹음 중...${bgmLabel}`;
       timerInterval = setInterval(updateTimer, 100);
       visualize();
     } catch (err) {
@@ -998,6 +1428,14 @@
 
   function stopRecording() {
     stopSpeechRecognition();
+
+    // 녹음용 BGM 정리
+    if (recordingBgmNodes.length > 0) {
+      stopBgmNodes(recordingBgmNodes);
+      recordingBgmNodes = [];
+    }
+    recordingBgmGain = null;
+
     if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
     if (audioStream) { audioStream.getTracks().forEach(t => t.stop()); audioStream = null; }
     if (audioContext) { audioContext.close(); audioContext = null; }
@@ -1020,7 +1458,6 @@
   // ===== 할 일 관리 =====
   function addTask(text, options = {}) {
     if (!text || !text.trim()) return null;
-
     const task = {
       id: Date.now() + Math.random(),
       text: text.trim(),
@@ -1030,7 +1467,6 @@
       sourceRecordingId: options.sourceRecordingId || null,
       createdAt: new Date()
     };
-
     tasks.unshift(task);
     renderTasks();
     updateBadge();
@@ -1149,7 +1585,7 @@
     }).join('');
   }
 
-  // ===== 입력 이벤트 =====
+  // 입력 이벤트
   addTaskBtn.addEventListener('click', () => {
     const text = taskInput.value.trim();
     if (text) {
@@ -1183,7 +1619,7 @@
     showToast(`${completedCount}개 항목을 삭제했습니다`);
   });
 
-  // ===== 메인 탭 전환 =====
+  // 메인 탭 전환
   document.querySelectorAll('.main-tab').forEach(tab => {
     tab.addEventListener('click', () => {
       document.querySelectorAll('.main-tab').forEach(t => t.classList.remove('active'));
@@ -1193,7 +1629,7 @@
     });
   });
 
-  // ===== 녹음 목록 렌더링 =====
+  // 녹음 목록 렌더링
   function renderRecordings() {
     recordingsCount.textContent = `${recordings.length}개`;
 
@@ -1205,6 +1641,7 @@
     recordingsList.innerHTML = recordings.map(rec => {
       const hasTranscript = !!rec.transcript;
       const hasExtracted = rec.extractedTasks && rec.extractedTasks.length > 0;
+      const bgmLabel = rec.bgm && rec.bgm !== 'none' ? `<span class="recording-bgm-tag">${BGM_LABELS[rec.bgm]}</span>` : '';
 
       let extractedHtml = '';
       if (hasExtracted) {
@@ -1237,7 +1674,7 @@
         <div class="recording-item" data-id="${rec.id}">
           <div class="recording-header">
             <div class="recording-info">
-              <div class="recording-name">${escapeHtml(rec.name)}</div>
+              <div class="recording-name">${escapeHtml(rec.name)}${bgmLabel}</div>
               <div class="recording-meta">
                 ${formatTime(rec.duration)} · ${rec.timestamp.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}
               </div>
@@ -1275,7 +1712,7 @@
     }).join('');
   }
 
-  // ===== 전역 함수 (HTML onclick에서 사용) =====
+  // 전역 함수
   window.toggleTask = toggleTask;
   window.deleteTask = deleteTask;
   window.addExtractedTask = addExtractedTask;
@@ -1309,6 +1746,7 @@
     let content = `${rec.name}\n`;
     content += `녹음 시간: ${rec.timestamp.toLocaleString('ko-KR')}\n`;
     content += `길이: ${formatTime(rec.duration)}\n`;
+    if (rec.bgm && rec.bgm !== 'none') content += `배경음악: ${BGM_LABELS[rec.bgm]}\n`;
     content += `${'='.repeat(40)}\n\n`;
     content += rec.transcript;
 
@@ -1347,7 +1785,7 @@
     renderRecordings();
   };
 
-  // ===== 키보드 단축키 =====
+  // 키보드 단축키
   document.addEventListener('keydown', (e) => {
     if (e.code === 'Space' &&
         e.target.tagName !== 'INPUT' &&
@@ -1359,7 +1797,11 @@
     }
   });
 
-  // 초기 렌더
+  // 페이지 떠날 때 BGM 정리
+  window.addEventListener('beforeunload', () => {
+    stopBgmPreview();
+  });
+
   renderTasks();
 </script>
 </body>
